@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products — Dokotela Nyanganduna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="shop-page">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-name">DOKOTELA NYANGANDUNA</span>
+                <span class="brand-tag">TRADITIONAL HEALER</span>
+            </a>
+            <nav class="main-nav" aria-label="Primary">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="products.html" class="active">Products</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <div class="auth-actions"></div>
+                <a href="cart.html" class="cart-btn" aria-label="View cart">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+                    </svg>
+                    <span class="cart-badge">0</span>
+                </a>
+                <a href="contact.html" class="btn btn-primary header-cta">Book a consultation</a>
+            </div>
+            <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="page-hero shop-hero">
+        <div class="container shop-hero-inner">
+            <div class="shop-hero-copy">
+                <span class="eyebrow">THE TRADITIONAL REMEDY SHOP</span>
+                <h1>Preparations for serious work.</h1>
+                <p>Traditional oils, powders, herbs and cleansing tools prepared for protection, strengthening, opportunity, relationships and ancestral work.</p>
+            </div>
+            <div class="shop-hero-mark" aria-hidden="true">
+                <span class="shop-mark-ring"></span>
+                <span class="shop-mark-symbol">DN</span>
+                <span class="shop-mark-copy">PREPARED WITH INTENTION · SOUTH AFRICA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Listing -->
+    <section class="products-listing">
+        <div class="container">
+            <div class="catalog-heading">
+                <div>
+                    <span class="eyebrow">THE COLLECTION</span>
+                    <h2>Choose for the matter at hand.</h2>
+                </div>
+                <p>These preparations support spiritual work; they do not replace a proper assessment. If you are unsure, consult before using them.</p>
+            </div>
+
+            <div class="products-toolbar">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="M21 21l-4.3-4.3" />
+                    </svg>
+                    <input id="search-input" type="search" placeholder="Search products..." aria-label="Search products" />
+                </div>
+
+                <div class="category-chips" id="category-chips" role="tablist"></div>
+
+                <div class="sort-control">
+                    <label for="sort-select">Sort by:</label>
+                    <select id="sort-select">
+                        <option value="featured">Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name-asc">Name: A–Z</option>
+                        <option value="name-desc">Name: Z–A</option>
+                    </select>
+                </div>
+            </div>
+
+            <p class="results-meta" id="results-meta">Loading products...</p>
+
+            <div class="products-grid-listing" id="products-grid"></div>
+
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© 2025 Dokotela Nyanganduna. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">PRIVACY POLICY</a>
+                <a href="#">TERMS &amp; CONDITIONS</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script src="products-data.js?v=2"></script>
+    <script src="auth.js?v=4"></script>
+    <script src="cart.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const state = {
+                search: "",
+                category: "all",
+                sort: "featured",
+                page: 1,
+                perPage: 6
+            };
+
+            const grid = document.getElementById("products-grid");
+            const meta = document.getElementById("results-meta");
+            const pagination = document.getElementById("pagination");
+            const searchInput = document.getElementById("search-input");
+            const sortSelect = document.getElementById("sort-select");
+            const chipsContainer = document.getElementById("category-chips");
+
+            // Build category chips
+            CATEGORIES.forEach((c) => {
+                const btn = document.createElement("button");
+                btn.className = "chip" + (c.id === state.category ? " active" : "");
+                btn.textContent = c.label;
+                btn.dataset.cat = c.id;
+                btn.addEventListener("click", () => {
+                    state.category = c.id;
+                    state.page = 1;
+                    chipsContainer.querySelectorAll(".chip").forEach((el) => el.classList.remove("active"));
+                    btn.classList.add("active");
+                    render();
+                });
+                chipsContainer.appendChild(btn);
+            });
+
+            const applyFilters = () => {
+                let list = [...PRODUCTS];
+
+                // Search
+                if (state.search.trim()) {
+                    const q = state.search.toLowerCase();
+                    list = list.filter(
+                        (p) =>
+                            p.name.toLowerCase().includes(q) ||
+                            p.sub.toLowerCase().includes(q) ||
+                            p.category.toLowerCase().includes(q)
+                    );
+                }
+
+                // Category
+                if (state.category !== "all") {
+                    list = list.filter((p) => p.category === state.category);
+                }
+
+                // Sort
+                switch (state.sort) {
+                    case "price-asc":
+                        list.sort((a, b) => a.price - b.price);
+                        break;
+                    case "price-desc":
+                        list.sort((a, b) => b.price - a.price);
+                        break;
+                    case "name-asc":
+                        list.sort((a, b) => a.name.localeCompare(b.name));
+                        break;
+                    case "name-desc":
+                        list.sort((a, b) => b.name.localeCompare(a.name));
+                        break;
+                    case "featured":
+                    default:
+                        list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+                        break;
+                }
+
+                return list;
+            };
+
+            const renderCards = (list) => {
+                grid.innerHTML = "";
+                if (list.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty-state" style="grid-column: 1/-1;">
+                            <h3>No products found</h3>
+                            <p>Try a different search or category.</p>
+                        </div>`;
+                    return;
+                }
+
+                list.forEach((p) => {
+                    const card = document.createElement("article");
+                    card.className = "product-card-listing";
+                    card.dataset.category = p.category;
+                    card.innerHTML = `
+                        <a class="card-link" href="product.html?id=${encodeURIComponent(p.id)}">
+                            <div class="product-image">
+                                <span class="product-category">${p.category.slice(0, -1) || p.category}</span>
+                                <img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="card-body">
+                                <h4>${p.name}</h4>
+                                <p class="product-sub">${p.sub}</p>
+                                <div class="product-meta-row">
+                                    <span>Prepared in small batches</span>
+                                    <p class="product-price">${formatPrice(p.price)}</p>
+                                </div>
+                            </div>
+                        </a>
+                        <button class="add-btn" data-id="${p.id}" aria-label="Add ${p.name} to cart">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="9" cy="21" r="1" />
+                                <circle cx="20" cy="21" r="1" />
+                                <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+                            </svg>
+                            Add to cart
+                        </button>`;
+                    grid.appendChild(card);
+                });
+
+                grid.querySelectorAll(".add-btn").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const id = btn.dataset.id;
+                        const product = getProductById(id);
+                        addToCart(id, 1);
+                        showCartToast(`${product.name} added to cart`);
+                    });
+                });
+            };
+
+            const renderPagination = (total) => {
+                pagination.innerHTML = "";
+                const totalPages = Math.max(1, Math.ceil(total / state.perPage));
+                if (totalPages <= 1) return;
+
+                const makeBtn = (label, page, opts = {}) => {
+                    const b = document.createElement("button");
+                    b.className = "page-btn" + (opts.active ? " active" : "");
+                    b.innerHTML = label;
+                    if (opts.disabled) b.disabled = true;
+                    b.addEventListener("click", () => {
+                        if (state.page !== page) {
+                            state.page = page;
+                            render();
+                            window.scrollTo({ top: document.querySelector(".products-listing").offsetTop - 40, behavior: "smooth" });
+                        }
+                    });
+                    return b;
+                };
+
+                pagination.appendChild(
+                    makeBtn(
+                        '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
+                        state.page - 1,
+                        { disabled: state.page === 1 }
+                    )
+                );
+
+                for (let i = 1; i <= totalPages; i++) {
+                    pagination.appendChild(makeBtn(String(i), i, { active: i === state.page }));
+                }
+
+                pagination.appendChild(
+                    makeBtn(
+                        '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+                        state.page + 1,
+                        { disabled: state.page === totalPages }
+                    )
+                );
+            };
+
+            const render = () => {
+                const filtered = applyFilters();
+                const total = filtered.length;
+                const totalPages = Math.max(1, Math.ceil(total / state.perPage));
+                if (state.page > totalPages) state.page = totalPages;
+
+                const start = (state.page - 1) * state.perPage;
+                const pageItems = filtered.slice(start, start + state.perPage);
+
+                renderCards(pageItems);
+                renderPagination(total);
+
+                if (total === 0) {
+                    meta.textContent = "0 products";
+                } else {
+                    const from = start + 1;
+                    const to = Math.min(start + pageItems.length, total);
+                    meta.textContent = `Showing ${from}–${to} of ${total} product${total === 1 ? "" : "s"}`;
+                }
+            };
+
+            // Debounce search
+            let searchTimer;
+            searchInput.addEventListener("input", (e) => {
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(() => {
+                    state.search = e.target.value;
+                    state.page = 1;
+                    render();
+                }, 180);
+            });
+
+            sortSelect.addEventListener("change", (e) => {
+                state.sort = e.target.value;
+                state.page = 1;
+                render();
+            });
+
+            // Read ?cat= for deep linking from home page categories (optional)
+            const params = new URLSearchParams(window.location.search);
+            const catParam = params.get("cat");
+            if (catParam && CATEGORIES.some((c) => c.id === catParam)) {
+                state.category = catParam;
+                chipsContainer.querySelectorAll(".chip").forEach((el) => {
+                    el.classList.toggle("active", el.dataset.cat === catParam);
+                });
+            }
+
+            render();
+        });
+    </script>
+</body>
+</html>

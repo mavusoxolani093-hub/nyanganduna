@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" role="img" aria-labelledby="title">
+  <title id="title">Sacred dried herbs in a ritual bowl</title>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e8e3d3"/><stop offset="1" stop-color="#c5c2a8"/></linearGradient>
+    <linearGradient id="bowl" x1="0" x2="1"><stop stop-color="#5d3825"/><stop offset=".5" stop-color="#a16d48"/><stop offset="1" stop-color="#4c2f21"/></linearGradient>
+    <filter id="shadow"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="900" height="720" fill="url(#bg)"/>
+  <circle cx="722" cy="145" r="183" fill="#f4f0e5" opacity=".5"/>
+  <g opacity=".16" fill="#56604a" transform="translate(68 55) rotate(-22)"><ellipse cx="70" cy="104" rx="33" ry="88"/><ellipse cx="132" cy="174" rx="31" ry="82"/><ellipse cx="180" cy="78" rx="28" ry="73"/></g>
+  <ellipse cx="462" cy="620" rx="250" ry="42" fill="#4b3d31" opacity=".2" filter="url(#shadow)"/>
+  <g stroke="#596448" stroke-width="8" stroke-linecap="round">
+    <path d="M420 437C377 311 352 216 292 119"/><path d="M451 435c-4-126 20-231 12-340"/><path d="M483 436c42-114 91-206 155-290"/><path d="M510 449c71-91 134-146 195-196"/>
+  </g>
+  <g fill="#7d8765">
+    <ellipse cx="330" cy="190" rx="25" ry="61" transform="rotate(-38 330 190)"/><ellipse cx="365" cy="266" rx="24" ry="59" transform="rotate(42 365 266)"/>
+    <ellipse cx="459" cy="161" rx="27" ry="65" transform="rotate(-13 459 161)"/><ellipse cx="470" cy="252" rx="26" ry="62" transform="rotate(25 470 252)"/>
+    <ellipse cx="596" cy="207" rx="26" ry="62" transform="rotate(34 596 207)"/><ellipse cx="551" cy="284" rx="25" ry="60" transform="rotate(-31 551 284)"/>
+    <ellipse cx="662" cy="286" rx="25" ry="59" transform="rotate(46 662 286)"/><ellipse cx="603" cy="340" rx="24" ry="57" transform="rotate(-38 603 340)"/>
+  </g>
+  <ellipse cx="466" cy="458" rx="224" ry="71" fill="#3e2b20"/>
+  <ellipse cx="466" cy="450" rx="199" ry="52" fill="#8c7453"/>
+  <g fill="#596448"><ellipse cx="390" cy="435" rx="52" ry="14" transform="rotate(18 390 435)"/><ellipse cx="482" cy="454" rx="59" ry="15" transform="rotate(-12 482 454)"/><ellipse cx="548" cy="428" rx="49" ry="13" transform="rotate(23 548 428)"/></g>
+  <path d="M245 457c24 130 102 191 221 191s197-61 221-191c-111 48-331 48-442 0z" fill="url(#bowl)"/>
+  <path d="M318 541c93 35 206 34 296-2" fill="none" stroke="#d3a579" stroke-width="3" opacity=".55"/>
+</svg>

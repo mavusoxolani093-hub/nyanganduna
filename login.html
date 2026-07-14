@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log In — Dokotela Nyanganduna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-body login-page">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-name">DOKOTELA NYANGANDUNA</span>
+                <span class="brand-tag">TRADITIONAL HEALER</span>
+            </a>
+            <nav class="main-nav" aria-label="Primary">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="products.html">Products</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <div class="auth-actions"></div>
+                <a href="cart.html" class="cart-btn" aria-label="View cart">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+                    </svg>
+                    <span class="cart-badge">0</span>
+                </a>
+                <a href="contact.html" class="btn btn-primary header-cta">Book a consultation</a>
+            </div>
+            <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <aside class="auth-visual" aria-label="Welcome back">
+            <div class="auth-orbit" aria-hidden="true"><span>DN</span></div>
+            <div class="auth-visual-overlay">
+                <span class="auth-panel-kicker">WELCOME BACK</span>
+                <h2>Your consultations<br />and remedies.</h2>
+                <p>Return to your account to review saved products and keep your practical next steps in one place.</p>
+                <div class="auth-panel-points">
+                    <span><strong>01</strong>Private account access</span>
+                    <span><strong>02</strong>Your matters in one place</span>
+                </div>
+            </div>
+        </aside>
+
+        <section class="auth-card-wrap">
+            <div class="auth-card">
+                <a href="index.html" class="auth-back">← &nbsp; Back to home</a>
+                <span class="auth-kicker">ACCOUNT ACCESS</span>
+                <h1>Welcome back.</h1>
+                <p class="auth-sub">Enter your details to return to your account.</p>
+
+                <form id="login-form" class="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required />
+                            <button type="button" class="toggle-password" aria-label="Show password">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="auth-row">
+                        <label class="checkbox compact">
+                            <input type="checkbox" id="remember" />
+                            <span>Remember me</span>
+                        </label>
+                        <a href="contact.html" class="muted-link">Need help signing in?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block auth-submit">Log in <span aria-hidden="true">→</span></button>
+
+                    <p class="auth-security">Your account details remain private and secure.</p>
+
+                    <p class="auth-alt">
+                        Don't have an account?
+                        <a href="signup.html">Create one</a>
+                    </p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© 2025 Dokotela Nyanganduna. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">PRIVACY POLICY</a>
+                <a href="#">TERMS &amp; CONDITIONS</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script src="products-data.js?v=2"></script>
+    <script src="auth.js?v=4"></script>
+    <script src="cart.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("login-form");
+            const togglePw = document.querySelector(".toggle-password");
+            const pwInput = document.getElementById("password");
+
+            if (togglePw && pwInput) {
+                togglePw.addEventListener("click", () => {
+                    const isPw = pwInput.type === "password";
+                    pwInput.type = isPw ? "text" : "password";
+                    togglePw.setAttribute("aria-label", isPw ? "Hide password" : "Show password");
+                });
+            }
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const email = form.email.value.trim();
+                const password = form.password.value;
+
+                if (!email || !password) {
+                    showAuthToast("Please enter your email and password.");
+                    return;
+                }
+
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = "LOGGING IN...";
+
+                const result = await loginUser({ email, password });
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+
+                if (!result.ok) {
+                    showAuthToast(result.error);
+                    return;
+                }
+
+                showAuthToast(`Welcome back, ${result.user.name.split(" ")[0]}!`);
+                renderAuthNav();
+                setTimeout(() => {
+                    window.location.href = "index.html";
+                }, 900);
+            });
+
+        });
+    </script>
+</body>
+</html>

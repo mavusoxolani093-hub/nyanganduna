@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dokotela Nyanganduna — Traditional Healer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="assets/hero/nhleko.png" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-name">DOKOTELA NYANGANDUNA</span>
+                <span class="brand-tag">TRADITIONAL HEALER</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Primary">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="products.html">Products</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="auth-actions"></div>
+                <a href="cart.html" class="cart-btn" aria-label="View cart">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+                    </svg>
+                    <span class="cart-badge">0</span>
+                </a>
+                <a href="contact.html" class="btn btn-primary header-cta">Book a consultation</a>
+            </div>
+
+            <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Home Hero -->
+    <section class="home-hero v2">
+        <span class="hero-mark hero-mark-tr" aria-hidden="true">+</span>
+        <span class="hero-mark hero-mark-bl" aria-hidden="true">+</span>
+
+        <div class="container home-hero-inner">
+            <div class="home-hero-copy">
+                <p class="hero-tagline reveal">
+                    <span class="dot-mark">●</span>
+                    Traditional Healer
+                    <span class="sep">·</span>
+                    Est. 2018
+                </p>
+
+                <h1 class="display reveal reveal-delay-1">
+                    I confront what<br />
+                    stands in your way.<br />
+                    I work to restore<br />
+                    <em>what was lost</em>.
+                </h1>
+
+                <span class="accent-line reveal reveal-delay-2"></span>
+
+                <p class="lead reveal reveal-delay-2">
+                    Relationships. Protection. Work. Business. Family matters. Problems that refuse to move.
+                </p>
+
+                <div class="hero-cta-row reveal reveal-delay-3">
+                    <a href="contact.html" class="btn btn-primary">Book a consultation</a>
+                    <a href="about.html" class="hero-link">
+                        Learn the story <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="home-hero-art reveal-delay-2 reveal-fade">
+                <div class="hero-image-wrap">
+                    <div class="hero-image-accent" aria-hidden="true"></div>
+                    <div class="home-hero-image" role="img" aria-label="Dokotela Nyanganduna traditional healer portrait"></div>
+                    <span class="hero-badge" aria-hidden="true">
+                        <span class="hero-badge-num">8+</span>
+                        <span class="hero-badge-label">Years of practice</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true">
+            <span>Scroll</span>
+            <span class="cue-line"></span>
+        </div>
+    </section>
+
+    <!-- Trust / Stats Strip -->
+    <section class="trust-strip">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item reveal">
+                    <span class="trust-num">8<span class="plus">+</span></span>
+                    <span class="trust-label">Years of practice</span>
+                </div>
+                <div class="trust-item reveal reveal-delay-1">
+                    <span class="trust-num">500<span class="plus">+</span></span>
+                    <span class="trust-label">Matters attended</span>
+                </div>
+                <div class="trust-item reveal reveal-delay-2">
+                    <span class="trust-num">20<span class="plus">+</span></span>
+                    <span class="trust-label">Areas of intervention</span>
+                </div>
+                <div class="trust-item reveal reveal-delay-3">
+                    <span class="trust-num">100<span class="plus">%</span></span>
+                    <span class="trust-label">Confidential &amp; private</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-section v2" id="about">
+        <svg class="about-decor" viewBox="0 0 200 220" fill="none" aria-hidden="true">
+            <path d="M100 10 C 90 60, 60 100, 30 140 C 60 130, 90 140, 100 200 C 110 140, 140 130, 170 140 C 140 100, 110 60, 100 10 Z" stroke="#d9c8b4" stroke-width="1" />
+            <path d="M100 10 L100 200" stroke="#d9c8b4" stroke-width="1" />
+            <path d="M80 70 L100 90" stroke="#d9c8b4" stroke-width="1" />
+            <path d="M120 70 L100 90" stroke="#d9c8b4" stroke-width="1" />
+            <path d="M70 110 L100 130" stroke="#d9c8b4" stroke-width="1" />
+            <path d="M130 110 L100 130" stroke="#d9c8b4" stroke-width="1" />
+            <path d="M60 150 L100 170" stroke="#d9c8b4" stroke-width="1" />
+            <path d="M140 150 L100 170" stroke="#d9c8b4" stroke-width="1" />
+        </svg>
+
+        <div class="container about-grid v2">
+            <div class="about-art reveal">
+                <div class="about-image-accent" aria-hidden="true"></div>
+                <div class="about-image" role="img" aria-label="Dokotela Nyanganduna standing in a river with his traditional staff"></div>
+                <div class="about-stamp" aria-hidden="true">
+                    <span class="stamp-line">EST.</span>
+                    <span class="stamp-year">2018</span>
+                </div>
+            </div>
+
+            <div class="about-copy">
+                <span class="eyebrow reveal">ABOUT ME</span>
+                <h2 class="reveal reveal-delay-1">
+                    A calling tested by<br />
+                    <em>discipline</em> and results.
+                </h2>
+                <p class="reveal reveal-delay-2">
+                    My path is not one I chose — it is one that chose me.
+                    From a young age, I was guided by dreams, visions,
+                    and the wisdom of <strong>ancestors</strong>.
+                </p>
+                <p class="reveal reveal-delay-2">
+                    Today, I take on serious matters: spiritual blockages,
+                    protection, relationships, work, business and family problems.
+                </p>
+                <a href="about.html" class="btn btn-outline reveal reveal-delay-3">Read more</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services-section v2" id="services">
+        <div class="container">
+            <div class="services-head reveal">
+                <span class="section-eyebrow">SERVICES</span>
+                <h2 class="section-title">
+                    Work for <em>serious matters</em>
+                </h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="services-grid v2">
+                <div class="service-card v2 reveal">
+                    <span class="service-num">01</span>
+                    <span class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2c2 4 4 6 4 10a4 4 0 1 1-8 0c0-4 2-6 4-10z" />
+                            <path d="M12 14v8" />
+                        </svg>
+                    </span>
+                    <h3>Spiritual Consultations</h3>
+                    <p>A direct assessment to identify what is blocking progress and what work may be required.</p>
+                    <a href="services.html" class="card-link">Learn more <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="service-card v2 reveal reveal-delay-1">
+                    <span class="service-num">02</span>
+                    <span class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 3v18M3 12h18" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </span>
+                    <h3>Ancestral &amp; Family Matters</h3>
+                    <p>Addressing ancestral disturbances, repeated family problems and matters affecting the household.</p>
+                    <a href="services.html" class="card-link">Learn more <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="service-card v2 reveal reveal-delay-2">
+                    <span class="service-num">03</span>
+                    <span class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z" />
+                            <path d="M9 12l2 2 4-4" />
+                        </svg>
+                    </span>
+                    <h3>Protection &amp; Cleansing</h3>
+                    <p>Work for persistent bad luck, heavy environments, harmful influences and spiritual protection.</p>
+                    <a href="services.html" class="card-link">Learn more <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="service-card v2 reveal reveal-delay-3">
+                    <span class="service-num">04</span>
+                    <span class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </span>
+                    <h3>Relationship Restoration</h3>
+                    <p>Support for separation, broken communication, conflict and the restoration of willing relationships.</p>
+                    <a href="services.html" class="card-link">Learn more <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+
+            <div class="services-cta reveal">
+                <a href="services.html" class="btn btn-outline">View all services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products-section v2">
+        <div class="container products-grid v2">
+            <div class="products-intro reveal">
+                <span class="eyebrow">FEATURED PRODUCTS</span>
+                <h2>
+                    Remedies for<br />
+                    <em>serious work</em>
+                </h2>
+                <p>
+                    Traditional preparations for protection,
+                    cleansing, strengthening, opportunity
+                    and ancestral work.
+                </p>
+                <a href="products.html" class="products-link">View all products <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="products-list reveal reveal-delay-1">
+                <a class="product-card" href="product.html?id=inner-peace-oil" aria-label="View Umuthi Wokuthu'a Steadiness and Focus Oil">
+                    <span class="product-badge">Best seller</span>
+                    <div class="product-image">
+                        <img src="assets/products/oil.svg" alt="Umuthi Wokuthu'a Steadiness and Focus Oil" />
+                        <span class="product-overlay">View product <span aria-hidden="true">→</span></span>
+                    </div>
+                    <div class="home-product-info">
+                        <span class="home-product-type">Ritual oil</span>
+                        <h4>Umuthi Wokuthu'a</h4>
+                        <div class="home-product-meta">
+                            <p class="product-sub">Steadiness &amp; Focus Oil</p>
+                            <p class="product-price">R250</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="product-card" href="product.html?id=protection-powder" aria-label="View Inhlosi Protection Powder">
+                    <div class="product-image">
+                        <img src="assets/products/powder.svg" alt="Inhlosi Protection Powder" />
+                        <span class="product-overlay">View product <span aria-hidden="true">→</span></span>
+                    </div>
+                    <div class="home-product-info">
+                        <span class="home-product-type">Ritual powder</span>
+                        <h4>Inhlosi Protection</h4>
+                        <div class="home-product-meta">
+                            <p class="product-sub">Spiritual Protection</p>
+                            <p class="product-price">R180</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="product-card" href="product.html?id=cleansing-bundle" aria-label="View Ancestral Cleansing Bundle">
+                    <span class="product-badge subtle">New</span>
+                    <div class="product-image">
+                        <img src="assets/products/bundle.svg" alt="Ancestral Cleansing Bundle" />
+                        <span class="product-overlay">View product <span aria-hidden="true">→</span></span>
+                    </div>
+                    <div class="home-product-info">
+                        <span class="home-product-type">Cleansing bundle</span>
+                        <h4>Ancestral Cleansing</h4>
+                        <div class="home-product-meta">
+                            <p class="product-sub">Smoke Cleansing</p>
+                            <p class="product-price">R220</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manifesto / Featured Quote -->
+    <section class="manifesto-section">
+        <div class="container">
+            <p class="manifesto-eyebrow reveal">— A NOTE FROM DOKOTELA</p>
+            <blockquote class="manifesto-quote reveal reveal-delay-1">
+                <span class="big-quote-mark" aria-hidden="true">&ldquo;</span>
+                A difficult matter does not move because it is ignored.
+                First we identify the source. Then we work with discipline,
+                ancestral knowledge and the right tools to
+                <em>open the way forward</em>.
+            </blockquote>
+            <p class="manifesto-attr reveal reveal-delay-2">— Dokotela Nyanganduna, Traditional Healer</p>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section v2">
+        <div class="container">
+            <div class="testimonials-head reveal">
+                <span class="section-eyebrow">TESTIMONIALS</span>
+                <h2 class="section-title">
+                    Words from those<br />
+                    I've <em>helped</em>
+                </h2>
+            </div>
+
+            <div class="testimonial-stage v2 reveal reveal-delay-1">
+                <button class="testimonial-arrow prev" aria-label="Previous testimonial">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                </button>
+
+                <div class="testimonial-track v2">
+                    <blockquote class="testimonial active">
+                        <span class="stars" aria-hidden="true">★★★★★</span>
+                        <p class="t-body">
+                            Problems followed my family for years. After the assessment and cleansing,
+                            the disturbances stopped and <em>our home became stable again</em>.
+                        </p>
+                        <span class="attr">— Thandi, Johannesburg</span>
+                    </blockquote>
+
+                    <blockquote class="testimonial">
+                        <span class="stars" aria-hidden="true">★★★★★</span>
+                        <p class="t-body">
+                            I had been unemployed despite many applications. The work was direct,
+                            the instructions were clear, and <em>a real opportunity finally opened</em>.
+                        </p>
+                        <span class="attr">— Lerato, Pretoria</span>
+                    </blockquote>
+
+                    <blockquote class="testimonial">
+                        <span class="stars" aria-hidden="true">★★★★★</span>
+                        <p class="t-body">
+                            My business had stopped moving and every plan failed. After the work,
+                            customers returned and <em>the business began growing again</em>.
+                        </p>
+                        <span class="attr">— Sibusiso, Durban</span>
+                    </blockquote>
+
+                    <blockquote class="testimonial">
+                        <span class="stars" aria-hidden="true">★★★★★</span>
+                        <p class="t-body">
+                            We had separated and could no longer speak without fighting.
+                            Communication reopened, and <em>we found a way back to our family</em>.
+                        </p>
+                        <span class="attr">— Naledi, Cape Town</span>
+                    </blockquote>
+                </div>
+
+                <button class="testimonial-arrow next" aria-label="Next testimonial">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="testimonial-dots reveal">
+                <button class="dot active" data-index="0" aria-label="Go to testimonial 1"></button>
+                <button class="dot" data-index="1" aria-label="Go to testimonial 2"></button>
+                <button class="dot" data-index="2" aria-label="Go to testimonial 3"></button>
+                <button class="dot" data-index="3" aria-label="Go to testimonial 4"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="home-cta v2">
+        <div class="container cta-inner">
+            <div class="cta-copy">
+                <span class="eyebrow reveal">BRING THE MATTER</span>
+                <h2 class="reveal reveal-delay-1">
+                    If nothing is moving,<br />
+                    it is time to <em>look deeper</em>.
+                </h2>
+                <p class="reveal reveal-delay-2">Explain the problem. Receive a direct assessment of the way forward.</p>
+            </div>
+            <div class="cta-action reveal reveal-delay-3">
+                <span class="cta-action-note">Direct · Confidential · Responsible</span>
+                <a href="contact.html" class="btn">Book a consultation <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© 2025 Dokotela Nyanganduna. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">PRIVACY POLICY</a>
+                <a href="#">TERMS &amp; CONDITIONS</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script src="products-data.js?v=2"></script>
+    <script src="auth.js?v=4"></script>
+    <script src="cart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

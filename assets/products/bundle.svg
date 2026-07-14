@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" role="img" aria-labelledby="title">
+  <title id="title">Hand-tied cleansing herb bundle</title>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#eee5d7"/><stop offset="1" stop-color="#d2c0a8"/></linearGradient>
+    <filter id="shadow"><feGaussianBlur stdDeviation="17"/></filter>
+  </defs>
+  <rect width="900" height="720" fill="url(#bg)"/>
+  <circle cx="720" cy="130" r="190" fill="#f8f2e9" opacity=".6"/>
+  <ellipse cx="470" cy="627" rx="245" ry="38" fill="#5d4939" opacity=".18" filter="url(#shadow)"/>
+  <g transform="translate(454 360) rotate(-9)">
+    <g fill="none" stroke-linecap="round">
+      <path d="M-93 255C-80 90-115-40-170-207" stroke="#4f6048" stroke-width="10"/>
+      <path d="M-42 260C-31 93-51-69-43-229" stroke="#667358" stroke-width="11"/>
+      <path d="M13 259C31 93 81-37 125-205" stroke="#56684d" stroke-width="10"/>
+      <path d="M68 255C83 111 145 4 205-140" stroke="#738063" stroke-width="9"/>
+    </g>
+    <g fill="#7e8b6d">
+      <ellipse cx="-152" cy="-157" rx="27" ry="65" transform="rotate(-34 -152 -157)"/><ellipse cx="-119" cy="-78" rx="25" ry="59" transform="rotate(40 -119 -78)"/>
+      <ellipse cx="-53" cy="-178" rx="29" ry="68" transform="rotate(-16 -53 -178)"/><ellipse cx="-29" cy="-95" rx="27" ry="63" transform="rotate(28 -29 -95)"/>
+      <ellipse cx="109" cy="-153" rx="28" ry="66" transform="rotate(28 109 -153)"/><ellipse cx="79" cy="-73" rx="27" ry="61" transform="rotate(-31 79 -73)"/>
+      <ellipse cx="180" cy="-100" rx="26" ry="61" transform="rotate(38 180 -100)"/><ellipse cx="142" cy="-28" rx="25" ry="58" transform="rotate(-23 142 -28)"/>
+    </g>
+    <g fill="#a5aa8c"><ellipse cx="-105" cy="15" rx="28" ry="68" transform="rotate(-33 -105 15)"/><ellipse cx="-1" cy="-14" rx="30" ry="72" transform="rotate(22 -1 -14)"/><ellipse cx="93" cy="48" rx="29" ry="68" transform="rotate(34 93 48)"/></g>
+    <path d="M-108 121c55 22 132 24 190 2" fill="none" stroke="#9d633a" stroke-width="28" stroke-linecap="round"/>
+    <path d="M-106 112c56 21 133 23 191 1M-104 130c55 21 129 23 186 2" fill="none" stroke="#d1a16c" stroke-width="3"/>
+  </g>
+</svg>

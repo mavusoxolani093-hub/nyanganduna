@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" role="img" aria-labelledby="title">
+  <title id="title">Amber ritual oil bottle</title>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#efe6d8"/><stop offset="1" stop-color="#d8c6ac"/></linearGradient>
+    <linearGradient id="glass" x1="0" x2="1"><stop stop-color="#7f3f17"/><stop offset=".45" stop-color="#c07832"/><stop offset=".72" stop-color="#8e4a1f"/><stop offset="1" stop-color="#5a2a12"/></linearGradient>
+    <filter id="shadow"><feGaussianBlur stdDeviation="17"/></filter>
+  </defs>
+  <rect width="900" height="720" fill="url(#bg)"/>
+  <circle cx="730" cy="125" r="188" fill="#f7f0e6" opacity=".55"/>
+  <g opacity=".18" fill="#6c6d45" transform="translate(86 70) rotate(-18)">
+    <ellipse cx="90" cy="150" rx="38" ry="110"/><ellipse cx="155" cy="90" rx="32" ry="94"/><ellipse cx="187" cy="210" rx="34" ry="100"/>
+  </g>
+  <ellipse cx="470" cy="625" rx="178" ry="34" fill="#6b452c" opacity=".2" filter="url(#shadow)"/>
+  <path d="M355 568h230l32 45H322z" fill="#aa8664"/>
+  <ellipse cx="470" cy="572" rx="116" ry="27" fill="#d5b99a"/>
+  <rect x="376" y="270" width="188" height="300" rx="34" fill="url(#glass)"/>
+  <rect x="396" y="299" width="27" height="230" rx="14" fill="#f7d5a6" opacity=".36"/>
+  <rect x="405" y="372" width="130" height="102" rx="4" fill="#eadcc5"/>
+  <circle cx="470" cy="423" r="27" fill="none" stroke="#9b6533" stroke-width="2"/>
+  <path d="M470 405c-10 13-13 23 0 38 13-15 10-25 0-38z" fill="#9b6533"/>
+  <rect x="407" y="220" width="126" height="65" rx="9" fill="#2a211a"/>
+  <g stroke="#b79d81" stroke-width="3" opacity=".5"><path d="M422 228v48"/><path d="M442 228v48"/><path d="M462 228v48"/><path d="M482 228v48"/><path d="M502 228v48"/><path d="M522 228v48"/></g>
+  <rect x="454" y="104" width="32" height="121" rx="12" fill="#272019"/>
+  <path d="M470 104V62h102" fill="none" stroke="#272019" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="585" cy="63" r="24" fill="#272019"/>
+</svg>
